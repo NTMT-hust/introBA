@@ -1,0 +1,122 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=0.72in,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue}
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{lightblue}{HTML}{EAF1F8}
+\definecolor{muted}{HTML}{536273}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=1pt,topsep=2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{muted}{BUSINESS ANALYTICS | PAYMENT FRAUD}}
+\rhead{\small\textcolor{muted}{FOUR-TASK DATA REPORT}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{deepblue} Assignment report}\\[4pt]
+{\large Real-Time Payment Fraud Detection for an E-commerce Platform}\\[5pt]
+Introduction to Business Analytics Project
+\end{center}
+\vspace{2pt}
+
+\section{Task 1: Exploratory data analysis}
+The EDA loaded nine relevant fields for 6,362,620 records. The time field \texttt{step} ranges from 1 to 743, with one step per hour. That corresponds to 31 simulated days, with 23 hourly steps in the final day; it does not provide calendar dates.
+
+\begin{table}[h!]
+\centering\small
+\caption{Class balance and observed fraud rate by transaction type}
+\begin{tabularx}{\linewidth}{@{}p{2.4cm}r r r Y@{}}
+\toprule
+Group & Transactions & Fraud cases & Fraud rate & Reading \\
+\midrule
+Legitimate & 6,354,407 & 0 & -- & 99.8709\% of all rows. \\
+Fraud & 8,213 & 8,213 & -- & 0.1291\% of all rows. \\
+TRANSFER & 532,909 & 4,097 & 0.7688\% & Highest observed type-level rate. \\
+CASH\_OUT & 2,237,500 & 4,116 & 0.1840\% & Similar fraud count, lower rate due to larger volume. \\
+Other types & 3,592,211 & 0 & 0.0000\% & CASH\_IN, DEBIT, and PAYMENT had no fraud labels in this extract. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Fraud cases are concentrated in two transaction types in this dataset. This is a descriptive pattern, not a general rule for future transactions. Some hourly steps show high fraud rates with very small transaction counts, so counts and denominators should be reviewed together.
+
+\subsection*{System flag versus fraud label}
+The comparison uses \texttt{isFraud} as the available label and \texttt{isFlaggedFraud} as the existing system flag. There were 16 true positives, 0 false positives, 8,197 false negatives, and 6,354,407 true negatives. Precision was 100\%, recall was 0.1948\%, and specificity was 100\%. The flag was precise on the observed data but detected only 16 fraud cases; accuracy alone would hide this miss rate.
+
+Fraud amounts were larger in the observed distribution: median transaction amount was 441,423.40 for fraud and 74,684.72 for legitimate transactions. The median origin-balance residual was 0 for fraud and -69,049.31 for legitimate transactions. These summaries are descriptive and do not establish predictive performance.
+
+\section{Task 2: Data quality assessment}
+Completeness was checked across all 11 supplied fields (69,988,820 cells). Eight explicit validity checks covered nonnegative amounts and balances, positive steps, allowed transaction types, binary labels and flags, and account ID prefixes. All passed for all rows.
+
+\begin{table}[h!]
+\centering\small
+\caption{Quality scorecard}
+\begin{tabularx}{\linewidth}{@{}p{2.25cm}p{3.5cm}p{1.5cm}Y@{}}
+\toprule
+Dimension & Result & Rate & Interpretation \\
+\midrule
+Completeness & 0 missing cells & 100\% & Relative to supplied fields. \\
+Uniqueness & No transaction key; 0 exact-row duplicate fingerprints & N/A & Cannot confirm that business transactions are unique. \\
+Validity & 0 failures across 8 checks & 100\% & Selected domain and range checks. \\
+Origin balance & 270,358 / 2,770,409 checks reconciled & 9.76\% & Diagnostic proxy for TRANSFER and CASH\_OUT. \\
+Destination balance & 412,098 / 1,932,193 checks reconciled & 21.33\% & Diagnostic proxy for TRANSFER and CASH\_IN. \\
+Accuracy & Independent truth unavailable & N/A & Label correctness was not independently verified. \\
+Timeliness & Ingestion timestamp unavailable & N/A & Event step is not data-availability time. \\
+Integrity & Reference tables unavailable & N/A & Cross-table relationships could not be checked. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The balance equations are diagnostics, not confirmed business rules. Their residuals were retained for investigation. No overall composite score is presented because uniqueness, accuracy, timeliness, and integrity could not be fully assessed.
+
+\section{Task 3: Data cleansing}
+The raw CSV was left unchanged. A derived, typed Parquet copy was written to \path{archive/processed/cleaned_transactions.parquet}. Numeric fields were stored at double precision. Before and after, the table contains 6,362,620 rows and 8,213 fraud cases, and the amount sum is 1,144,392,944,759.77 dataset units in both versions.
+
+\begin{table}[h!]
+\centering\small
+\caption{Cleansing decisions and impact}
+\begin{tabularx}{\linewidth}{@{}p{2.0cm}p{4.55cm}p{1.55cm}Y@{}}
+\toprule
+Check & Treatment & Affected & Result \\
+\midrule
+Missing data & No imputation or deletion; no missing cells found. & 0 & No change. \\
+Duplicate rows & No exact-row fingerprints found; no rows removed. & 0 & Business-key duplicates remain unverified. \\
+Validity & All selected rules passed; no corrections applied. & 0 failures & No change. \\
+High amounts & Flag values above p99.9 (8,956,797.68) for review; retain them. & 6,363 & No change; maximum is 92,445,516.64. \\
+Balance checks & Preserve values; record mismatches for investigation. & Rule-specific & No change. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The results support a no-op cleansing decision on record content: no observed evidence justified imputing, deleting, or altering transaction values. An audit log records the checks, row counts, KPI impact, rule version, and owner-review status.
+
+\section{Task 4: Data transformation}
+The transformation created three derived tables under \texttt{archive/processed/}:
+\begin{itemize}
+\item \textbf{Daily KPIs} (152 observed rows): one row per simulated day and transaction type, with transaction count, fraud count and rate, total amount, and fraud amount.
+\item \textbf{Origin-account profiles} (6,353,307 rows): transaction frequency, monetary summaries, first/last step, recency, active span, and type diversity.
+\item \textbf{Transaction features} (6,362,620 rows, 31 columns): simulated day/hour, amount and log amount, balance changes and residuals, zero-balance indicators, amount bands, one-hot transaction type, target, time partition, and scaled numeric fields.
+\end{itemize}
+
+Raw account IDs and \texttt{isFlaggedFraud} were excluded from model predictors; \texttt{isFraud} remains the target. The chronological partition uses steps 1--594 for training and 595--743 for testing. Scaling statistics were fit only on the training period. No class resampling was applied.
+
+
+
+
+\vfill
+
+\end{document}
+
+
