@@ -1,0 +1,11 @@
+,abs_correlation_with_fraud
+origin_balance_change,0.3535679841441865
+isFlaggedFraud,0.08415622023507331
+amount,0.07799861258767009
+destination_balance_residual,0.060641547711219566
+step,0.034990336739143243
+destination_balance_change,0.018646206502773252
+origin_balance_residual,0.011161823919659884
+newbalanceOrig,0.010106490085338976
+oldbalanceDest,0.009095870609607551
+oldbalanceOrg,0.006952416715741615

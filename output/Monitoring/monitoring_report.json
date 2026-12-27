@@ -1,0 +1,17 @@
+{
+  "model": "HistGradientBoosting",
+  "threshold": 0.957,
+  "windows_evaluated": 12,
+  "train_daily_mean_volume": 252082.42,
+  "volume_alert_floor": 63020.61,
+  "low_volume_windows": 12,
+  "first_low_volume_step": 618,
+  "drift_windows": 1,
+  "first_drift_step": 743,
+  "max_psi_observed": 3.615394256564237,
+  "precision_breach_windows": 0,
+  "recall_breach_windows": 0,
+  "precision_retrain_trigger": false,
+  "recall_retrain_trigger": false,
+  "retrain_recommended": false
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "step": 595,
+    "type": "PAYMENT",
+    "amount": 1698.77,
+    "received_24h": 0,
+    "origin_tx_24h": 0,
+    "origin_amount_24h": 0.0,
+    "time_since_last_tx_steps": -1,
+    "channel": "mobile",
+    "new_device": 0,
+    "failed_attempts": 0,
+    "address_mismatch_flag": 1
+  },
+  {
+    "step": 598,
+    "type": "TRANSFER",
+    "amount": 5566368.02,
+    "received_24h": 0,
+    "origin_tx_24h": 0,
+    "origin_amount_24h": 0.0,
+    "time_since_last_tx_steps": -1,
+    "channel": "web",
+    "new_device": 0,
+    "failed_attempts": 0,
+    "address_mismatch_flag": 0
+  },
+  {
+    "step": 595,
+    "type": "CASH_OUT",
+    "amount": 2209035.37,
+    "received_24h": 0,
+    "origin_tx_24h": 0,
+    "origin_amount_24h": 0.0,
+    "time_since_last_tx_steps": -1,
+    "channel": "mobile",
+    "new_device": 0,
+    "failed_attempts": 0,
+    "address_mismatch_flag": 0
+  },
+  {
+    "step": 595,
+    "type": "TRANSFER",
+    "amount": 3040222.68,
+    "received_24h": 0,
+    "origin_tx_24h": 0,
+    "origin_amount_24h": 0.0,
+    "time_since_last_tx_steps": -1,
+    "channel": "web",
+    "new_device": 0,
+    "failed_attempts": 0,
+    "address_mismatch_flag": 0
+  }
+]

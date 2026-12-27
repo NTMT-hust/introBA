@@ -1,0 +1,44 @@
+{
+  "selected_model": "HistGradientBoosting",
+  "operating_threshold": 0.957,
+  "cost_weights": {
+    "tp": 1.0,
+    "fp": 5.0,
+    "fn": 100.0,
+    "max_fpr": 0.01
+  },
+  "validation": {
+    "model": "HistGradientBoosting",
+    "split": "validation",
+    "threshold": 0.957,
+    "n": 206180,
+    "tp": 660,
+    "fp": 1992,
+    "fn": 584,
+    "tn": 202944,
+    "precision": 0.248868778280543,
+    "recall": 0.5305466237942122,
+    "f1": 0.33880903490759756,
+    "fpr": 0.009720107740953273,
+    "roc_auc": 0.950822722538929,
+    "pr_auc": 0.3630156277651972,
+    "business_cost": 69020.0
+  },
+  "test": {
+    "model": "HistGradientBoosting",
+    "split": "test",
+    "threshold": 0.957,
+    "n": 123580,
+    "tp": 846,
+    "fp": 1088,
+    "fn": 808,
+    "tn": 120838,
+    "precision": 0.43743536711478803,
+    "recall": 0.5114873035066505,
+    "f1": 0.47157190635451507,
+    "fpr": 0.008923445368502207,
+    "roc_auc": 0.9474222138545748,
+    "pr_auc": 0.5061312155347427,
+    "business_cost": 87086.0
+  }
+}

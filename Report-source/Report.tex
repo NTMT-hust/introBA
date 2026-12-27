@@ -1,0 +1,242 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newcommand{\ReportTitle}{Real-time payment fraud detection}
+\newcommand{\ReportSubtitle}{Selecting transactions for manual review}
+\newcommand{\ShortTitle}{Real-time payment fraud detection}
+\newcommand{\RunningLabel}{Introduction to Business Analytics}
+\newcommand{\GroupName}{Group 4}
+\newcommand{\CourseName}{Introduction to Business Analytics}
+\newcommand{\InstructorName}{Dr. Bui Quoc Trung}
+\usepackage{fontspec,microtype,multicol,titlesec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf,Ligatures=TeX]
+\setsansfont{SourceSans3-Regular.ttf}[Path=fonts/,BoldFont=SourceSans3-Semibold.ttf,Ligatures=TeX]
+\newfontfamily\displayface{SourceSans3-Bold.ttf}[Path=fonts/]
+
+\usepackage[left=17mm,right=17mm,top=15mm,bottom=15mm,headheight=13pt,headsep=4mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,caption,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr,url}
+\definecolor{ink}{HTML}{1C2430}
+\definecolor{accent}{HTML}{2D6F94}
+\definecolor{titleink}{HTML}{1B2330}
+\newcommand{\sample}[1]{\textcolor{accent}{\textit{#1}}}
+\titleformat{\section}{\raggedright\sffamily\bfseries\fontsize{15.5}{19}\selectfont\color{titleink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\raggedright\sffamily\bfseries\fontsize{12}{14}\selectfont\color{titleink}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{7pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{4pt}
+\setlength{\multicolsep}{5pt plus 1pt minus 1pt}
+\raggedcolumns
+
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={\ReportTitle},pdfsubject={\ReportSubtitle},pdfauthor={\GroupName}}
+\graphicspath{{../output/}}
+\setlength{\columnsep}{7.3mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.92}\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\textfraction}{.10}\renewcommand{\dblfloatpagefraction}{.72}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font=small,labelfont={sf,bf},labelsep=space,justification=raggedright,singlelinecheck=false,skip=5pt,hypcap=false}
+\setlength{\bibsep}{8pt plus .5pt minus .4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape \ShortTitle}
+\fancyhead[R]{\small \RunningLabel}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\widefigure}[3]{\end{multicols}\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}\centering
+\includegraphics[width=.90\textwidth,height=64mm,keepaspectratio]{#1}\par\vspace{3pt}
+\begin{minipage}{.94\textwidth}\captionof{figure}{#2}\label{#3}\end{minipage}
+\end{minipage}\par\vspace{3pt}\begin{multicols}{2}\noindent\ignorespaces}
+\newcommand{\spread}{\end{multicols}\clearpage\begin{multicols}{2}}
+
+\newcommand{\sublead}[1]{\smallskip\noindent{\sffamily\bfseries\color{titleink}#1}\enspace\ignorespaces}
+
+\newcommand{\reportopening}[1]{%
+\color{ink}
+\begin{center}
+{\fontsize{25}{28}\selectfont\displayface\color{titleink} \ReportTitle}\par\vspace{2pt}
+{\large\itshape \ReportSubtitle}\par\vspace{6pt}
+{\normalsize\sffamily\bfseries\GroupName}\par\vspace{2pt}
+{\small Course: \CourseName\qquad Instructor: \InstructorName}
+\end{center}\vspace{1pt}
+\begin{center}\begin{minipage}{.93\textwidth}\small
+{\sffamily\bfseries Abstract}\enspace
+#1
+\end{minipage}\end{center}\vspace{3pt}
+\thispagestyle{plain}
+}
+
+\newcommand{\localtable}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering\small\captionof{table}{#1}\vspace{3pt}#2\end{minipage}\par\smallskip}
+\begin{document}
+\reportopening{We tested whether an online payment platform can catch costly fraud while delaying as few legitimate customers as possible across a modular seven-stage analytics pipeline. On the held-out chronological test period of 123,580 transactions (hours 595--743), our selected HistGradientBoosting model flagged 1,934 payments for manual review at a cost-optimal threshold of 0.957. Those alerts captured 51.1\% of all fraud cases and 82.5\% of total fraudulent value while holding the false-positive rate to 0.89\%. If analysts stop every flagged fraud, estimated cost falls by 47.3\% compared with approving every payment automatically. Because 56.3\% of flagged payments were legitimate, we recommend manual verification before declining a payment.}
+
+\begin{multicols}{2}
+\section{The review decision}
+When a payment arrives, a platform can either approve it immediately or pause it for verification. Pausing a legitimate payment takes staff time and delays the customer. Letting a fraudulent payment through can leave the platform responsible for the loss.
+
+Fraud makes up only 0.129\% of the full dataset and 1.338\% of the late-period test transactions. Approving every request would achieve 98.66\% test accuracy while missing every fraud. We measure how much fraud the system catches and how many legitimate payments it delays.
+\par\columnbreak
+\subsection{A false alarm}
+In hour 595, a web customer transfers \sample{3,040,222.68} to a recipient who has not received any payments in the past 24 hours. The model assigns a risk score of 0.965---above our review threshold of 0.957---yet the transaction is actually legitimate.
+
+An automated block would have wrongly rejected this customer's transfer. Routing it to a human analyst allows the payment to be verified and released. Figure~\ref{fig:outcomes} illustrates how this review trade-off operates across test traffic.
+\widefigure{Models/outcomes.png}{Test-period routing outcomes (hours 595--743; 123,580 payments) using HistGradientBoosting at cutoff 0.957. Orange marks fraud and blue marks legitimate payments.}{fig:outcomes}
+\subsection{Review workload}
+Across the 149-hour test period (6.21 days), the review queue averages 311 payments per day. Of the 1,934 alerts, 846 identify fraud, giving a \emph{precision} of $846/1{,}934=43.7\%$.
+
+The remaining 1,088 alerts are false alarms. Although they represent just 0.892\% of the 121,926 legitimate test payments---staying within our 1.0\% customer-friction cap---they still make up more than half of the review queue.
+\par\columnbreak
+\subsection{Fraud coverage}
+Out of 1,654 total test frauds, 846 reached an analyst and 808 went through undetected, resulting in a \emph{recall} of $846/1{,}654=51.1\%$.
+
+The fraudulent payments flagged by the model were much larger than average. They accounted for 2.247 billion of the 2.722 billion units in total test fraud exposure (82.5\%). Actual savings depend on how often analysts can prevent a loss.
+\spread
+
+\section{Transactions and risk patterns}
+The Kaggle dataset \citep{roy} contains 6,362,620 simulated mobile-money transactions spanning 743 hours. Its 8,213 fraudulent transactions represent 0.129\% of all payments and 1.05\% of total recorded value.
+
+Our pipeline separates data generation (Module~1), exploratory analysis (Module~2), data cleansing (Module~3), feature engineering (Module~4), modeling (Module~5), real-time serving (Module~6), and offline monitoring (Module~7). All monetary figures use the simulation's original units.
+\par\columnbreak
+\subsection{Transaction type}
+\localtable{Fraud incidence by transaction type.}{
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Type & Payments & Fraud & Rate\\\midrule
+Transfer &532,909&4,097&0.769\%\\
+Cash-out &2,237,500&4,116&0.184\%\\
+Payment &2,151,495&0&0\\
+Cash-in &1,399,284&0&0\\
+Debit &41,432&0&0\\\bottomrule
+\end{tabular*}}
+Fraud occurs exclusively in transfers and cash-outs, with nearly equal case counts in each. Because transfers happen far less often, their fraud rate is roughly four times higher.
+\widefigure{EDA/fraud_by_amount_quantile.png}{Observed fraud rate across transaction-amount deciles. Fraud rate rises sharply in the top decile, but even there most payments are legitimate.}{fig:profile}
+\subsection{Amount and time}
+The median payment is 74,872 units, and the 99th percentile reaches 1.62 million. Even in the highest amount bracket, only 2.07\% of transactions are fraudulent. A simple size cap would delay many legitimate customers.
+
+In Figure~\ref{fig:activity}, the first six hours of each cycle show the highest fraud rate, with 2,054 frauds across 44,438 transactions. By comparison, hours 13 to 18 contain almost the same number of frauds (2,081), but spread across 2.79 million transactions. The spike in the fraud rate is driven mainly by lower legitimate traffic during those early hours.
+
+\subsection{Data quality and cleansing}
+Our chunked audit of all 15 columns found zero missing cells, zero exact-row duplicate fingerprints, zero invalid domains, and zero malformed account identifiers, so all 6,362,620 rows, 8,213 frauds, and 1.144 trillion units in volume remain unchanged before and after cleansing.
+\par\columnbreak
+Every retention rule is backed by fraud evidence: the 6,363 extreme amounts above p99.9 (8.96 million units) have a 5.50\% fraud rate (350 frauds---43 times the dataset average), and all 16 zero-amount rows are fraudulent (100\%). Among transfers and cash-outs, 2,500,051 rows have an origin balance mismatch (0.002\% fraud) versus 270,358 reconciled rows (3.02\% fraud, containing 8,168 of 8,213 frauds). This confirms the PaySim balance-cancellation artifact: we retain balances for audit but exclude all four balance fields from modeling to prevent target leakage.
+
+\subsection{Simulated session information}
+During data preparation, four label-free session fields are generated (seed 42): access channel (web or mobile), new-device flag, failed attempts (0--5), and address-mismatch flag. Transfers use web at 45\% (25\% otherwise); new devices occur at 18\% on web (8\% on mobile); failed attempts and address mismatch depend solely on device and channel. No fraud label enters the generator.
+\spread
+
+\section{Feature engineering and modeling}
+We split chronologically rather than randomly because 24-hour velocity and recency features depend on past account history; random splitting would leak future transactions into training and mask regime shifts. Keeping full hours intact, we partition at 80\% of hours (step 594) and split training into training (hours 1--475) and unsampled validation (hours 476--594) so threshold tuning never touches held-out test data (hours 595--743).
+
+Daily volume drops from 252,082 in training to 19,905 in test while fraud counts stay steady (Figure~\ref{fig:activity}), making the final chronological split a realistic stress test.
+\par\columnbreak
+\localtable{Chronological split before training undersampling.}{
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Period & Hours & Payments & Fraud\\\midrule
+Training &1--475&6,032,860&5,315\\
+Validation &476--594&206,180&1,244\\
+Test &595--743&123,580&1,654\\\bottomrule
+\end{tabular*}}
+Because legitimate traffic drops in the final week, the observed fraud rate rises from 0.088\% in training to 0.603\% in validation and 1.338\% in test.
+\widefigure{EDA/fraud_by_time.png}{Observed fraud rates by simulated 6-hour window and by simulated day. The late-period fraud rate climbs sharply as legitimate traffic drops after day 17.}{fig:activity}
+\subsection{Point-in-time risk signals}
+The PaySim documentation warns that canceled frauds distort recorded account balances \citep{paysim}. We therefore exclude all four balance columns, the existing system flag, and raw account identifiers from model inputs.
+
+\sublead{Velocity and recency.} Using sliding 24-hour windows that exclude the current hour to prevent same-hour leakage, we compute recipient 24-hour receipt count, sender 24-hour transaction count, sender 24-hour transaction volume, and hours since the sender's prior transaction, along with missing-history indicators for recipients with no recent receipts and senders with no prior activity.
+
+\sublead{Encoding, scaling, and selection.} We apply $\log(1+x)$ to skewed amounts and counts, add cyclical hour features (hour sine, hour cosine, and a first-six-hours flag) plus a whole-unit amount flag, and one-hot encode transaction type and channel. Continuous features are z-score scaled using training-period statistics only. Mutual-information screening on training data selects the top 15 predictors, led by log amount (0.0500), first-six-hours flag (0.0191), transfer type indicator (0.0177), and log 24-hour recipient count (0.0171).
+\par\columnbreak
+\subsection{Class imbalance and classifiers}
+To handle severe class imbalance without touching validation or test prevalence, Module~5 trains on all 5,315 training frauds plus a deterministic sample of 200,000 legitimate training rows (205,315 rows; 2.59\% fraud share) and applies balanced class weights ($w_1 = N_{\text{neg}}/N_{\text{pos}} \approx 37.6$).
+
+Because undersampling and weighting shift raw probabilities, scores are used as risk rankings rather than calibrated probabilities.
+
+We compare four classifiers on the same 15 selected features: class-weighted Logistic Regression, Random Forest (100 trees, max depth 12), HistGradientBoosting (150 iterations, max depth 6), and XGBoost (150 trees, max depth 5, histogram method).
+\spread
+
+\section{Threshold and cost}
+To compare review policies, we assign a cost of 1 unit to each manual review. Delaying a legitimate customer adds 4 units, and missing a fraud costs 100 units. We assume that reviewing a flagged fraud prevents the full loss.
+
+For $R$ reviews, $F$ false alarms, and $M$ missed frauds (equivalently $\text{TP}+5\text{FP}+100\text{FN}$), total cost is
+\[
+ C = R + 4F + 100M.
+\]
+Under these weights, one missed fraud costs as much as 20 false alarms. We also enforce a customer-friction cap of $\text{FPR} \le 1.0\%$ during threshold selection.
+\par\columnbreak
+\subsection{Model and threshold selection}
+For each classifier, we sweep 999 cutoffs (0.001--0.999) on the unsampled validation split and choose the cutoff minimizing business cost within $\text{FPR} \le 1.0\%$ (ties broken by fewer false alarms, then higher cutoff).
+
+We select HistGradientBoosting strictly on validation evidence: it achieves the lowest validation cost (69,020 at cutoff 0.957), highest validation PR-AUC (0.3630), highest precision (24.89\%), and highest recall (53.05\%) at 0.97\% FPR---beating XGBoost (70,235 cost; 0.3577 PR-AUC; 52.25\% recall), Random Forest (74,156; 0.2599), and Logistic Regression (90,024; 0.1975). Held-out test results (Table~3) confirm its top PR-AUC (0.5061) and F1 (0.472).
+\widefigure{Models/thresholds.png}{HistGradientBoosting validation threshold trade-off. At cutoff 0.957, analysts review 2.65k validation payments at a minimum business cost of 69.02k units within $\text{FPR}\le 1.0\%$.}{fig:thresholds}
+\end{multicols}
+\par\vspace{-4pt}\noindent\hspace*{.03\linewidth}\begin{minipage}{.94\linewidth}
+\small\captionof{table}{Held-out test results (hours 595--743; 123,580 payments, 1,654 frauds) at validation-selected cutoffs. PR-AUC (AP) summarizes precision across recall levels; F1 and Cost are measured at the selected cutoff.}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Classifier & Cutoff & PR-AUC & Precision & Recall & F1 & FPR & Cost\\\midrule
+Logistic Regression &0.943&0.3088&36.02\%&36.46\%&0.362&0.88\%&111,058\\
+Random Forest &0.921&0.4160&42.66\%&47.64\%&0.450&0.87\%&92,683\\
+\textbf{HistGradientBoosting} &\textbf{0.957}&\textbf{0.5061}&\textbf{43.74\%}&\textbf{51.15\%}&\textbf{0.472}&\textbf{0.89\%}&\textbf{87,086}\\
+XGBoost &0.957&0.5024&42.84\%&51.33\%&0.467&0.93\%&87,014\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\vspace{6pt}
+\begin{multicols}{2}
+\subsection{Test costs and break-even point}
+Approving all test payments automatically would cost 165,400 units for 1,654 missed frauds. The selected HistGradientBoosting policy reduces this to $1{,}934 + 4(1{,}088) + 100(808) = 87{,}086$ units, saving 78,314 units (47.3\%).
+
+Reviews and customer delays cost 6,286 units in total. At 100 units per prevented fraud, analysts only need to stop 63 of the 846 flagged frauds (7.4\%) to break even.
+
+Both gradient-boosted models substantially outperform Logistic Regression and Random Forest in PR-AUC (0.506 vs.\ 0.309--0.416) and test cost.
+\par\columnbreak
+\subsection{Feature importance takeaways}
+Training-only mutual-information screening ranked log amount, first-six-hours flag, transfer type indicator, and log 24-hour recipient count as the strongest predictors, while simulated binary flags (new-device flag and address-mismatch flag) had near-zero mutual information ($<2\times10^{-5}$) and were automatically dropped from the top 15 features.
+
+This confirms that the production model relies primarily on genuine transaction amount, timing, type, and recipient/origin velocity patterns rather than synthetic session assumptions.
+\spread
+
+\section{Deployment and monitoring}
+Our deployment layer serves the selected HistGradientBoosting model and training scaling parameters behind a FastAPI REST service (health check, payment scoring, analyst feedback, and live monitoring endpoints), paired with a Streamlit analyst dashboard and containerized with Docker.
+
+Analysts can score custom or sample payments, hold or release flagged cases ($\text{score}\ge 0.957$) before seeing ground truth, and submit confirmed outcomes into a 500-request live monitoring window.
+\par\columnbreak
+\subsection{Historical replay performance}
+Our offline monitoring stage replays the held-out test period across 12 overlapping 24-hour windows (ending every 12 hours from step 618 to step 743), comparing each window against the training-period reference distribution (steps 1--594).
+
+Across the 12 windows, rolling recall stayed consistently between 44.7\% and 55.5\%, while precision rose from 24.5\% to 100\% as legitimate traffic declined in the final hours (Figure~\ref{fig:monitoring}).
+\widefigure{Monitoring/monitoring_dashboard.png}{Rolling 24-hour monitoring dashboard (steps 595--743). \textbf{a)} 24-hour payment volume vs.\ the 25\% training-mean alert floor (log scale). \textbf{b)} Maximum PSI across amount, type, and new-device status vs.\ the 0.20 limit. \textbf{c)} Rolling review precision and recall (\%).}{fig:monitoring}
+\subsection{Drift and volume}
+The population stability index (PSI) tracks shifts in payment amount bands, transaction type, and new-device share against training counts. Any window with at least 200 payments and $\text{PSI}\ge 0.20$ triggers a drift investigation.
+
+However, PSI alone misses uniform traffic drops: all 12 test windows fell below the volume alert floor of 63,021 payments per day (25\% of the 252,082 training daily mean), starting at step 618, while max PSI remained below 0.07 until the final window.
+
+In the final 24 hours (ending step 743), transaction-type PSI jumped to 3.62 and amount PSI to 1.63. All 282 transactions were fraudulent; the model flagged 145 (100\% precision, 51.4\% recall) and missed 137.
+\par\columnbreak
+\subsection{Retraining criteria}
+Once label coverage reaches at least 90\%, Module~7 flags precision below 5\% (with at least 50 alerts) or recall below 25\% (with at least 50 frauds). Retraining is triggered only if the same metric breaches in two consecutive non-overlapping 24-hour windows.
+
+Across all 12 test windows, zero precision or recall breaches occurred, so no retraining was triggered.
+
+\subsection{Recommended policy}
+Pilot the review queue alongside existing controls. Prioritize cash-out alerts, where 64.1\% (460 of 718) were fraudulent, compared with 31.8\% of transfer alerts (386 of 1,215). Monitor feed volume alongside PSI, verify label completeness before retraining, and audit a random sample of approved payments to estimate missed fraud.
+
+\begingroup
+\renewcommand{\refname}{Data sources}
+\setlength{\bibsep}{2pt}
+\small
+\begin{thebibliography}{2}
+\bibitem{roy} Rupak Roy. \href{https://www.kaggle.com/datasets/rupakroy/online-payments-fraud-detection-dataset}{Online Payments Fraud Detection Dataset}. Kaggle, version 1, 2022.
+\bibitem{paysim} Edgar Lopez-Rojas. \href{https://www.kaggle.com/datasets/ealaxi/paysim1}{Synthetic Financial Datasets for Fraud Detection}. Kaggle, PaySim data notes, 2017.
+\end{thebibliography}
+\endgroup
+\end{multicols}
+\end{document}

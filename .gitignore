@@ -1,1 +1,12 @@
 ﻿/data/
+.tmp/
+**/__pycache__/
+*.pyc
+Group4/
+Group4.zip
+Report-source.zip
+output/raw_data/
+output/Data/full_dataset.csv
+output/Cleaning/cleaned_transactions.csv
+output/Features/transaction_features.csv
+output/Features/train_undersampled.csv
