@@ -1,0 +1,12 @@
+Metric,Before,After,Change
+Rows,6362620.0,6362620.0,0.0
+Rows with missing cells,0.0,0.0,0.0
+Missing cells,0.0,0.0,0.0
+Duplicate fingerprints,0.0,0.0,0.0
+Invalid types,0.0,0.0,0.0
+Types normalized,0.0,0.0,0.0
+Invalid channels,0.0,0.0,0.0
+Channels normalized,0.0,0.0,0.0
+Amounts > p99.9,6363.0,6363.0,0.0
+Fraud cases,8213.0,8213.0,0.0
+Amount sum,1144392944759.7698,1144392944759.7698,0.0

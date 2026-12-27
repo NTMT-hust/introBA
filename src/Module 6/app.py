@@ -220,7 +220,7 @@ def monitoring():
 money = st.column_config.NumberColumn(format="accounting")
 top_left, top_right = st.columns([5, 1])
 top_left.title("Payment review", anchor=False)
-top_right.link_button("API docs", "http://127.0.0.1:7860/docs", type="tertiary")
+top_right.link_button("API docs", "/docs", type="tertiary")
 review, trends = st.tabs(["Simulator", "Monitoring"])
 with review:
     inputs, desk = st.columns([4, 6], gap="large")

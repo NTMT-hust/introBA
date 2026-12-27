@@ -1,0 +1,44 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}The review decision}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}A false alarm}{1}{subsection.1.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Test-period routing outcomes (hours 595--743; 123,580 payments) using HistGradientBoosting at cutoff 0.957. Orange marks fraud and blue marks legitimate payments.}}{1}{figure.1}\protected@file@percent }
+\newlabel{fig:outcomes}{{1}{1}{Test-period routing outcomes (hours 595--743; 123,580 payments) using HistGradientBoosting at cutoff 0.957. Orange marks fraud and blue marks legitimate payments}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Review workload}{1}{subsection.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}Fraud coverage}{1}{subsection.1.3}\protected@file@percent }
+\citation{roy}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Transactions and risk patterns}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Transaction type}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Fraud incidence by transaction type.}}{2}{table.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Observed fraud rate across transaction-amount deciles. Fraud rate rises sharply in the top decile, but even there most payments are legitimate.}}{2}{figure.2}\protected@file@percent }
+\newlabel{fig:profile}{{2}{2}{Observed fraud rate across transaction-amount deciles. Fraud rate rises sharply in the top decile, but even there most payments are legitimate}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Amount and time}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Data quality and cleansing}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Simulated session information}{2}{subsection.2.4}\protected@file@percent }
+\citation{paysim}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Feature engineering and modeling}{3}{section.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Chronological split before training undersampling.}}{3}{table.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Observed fraud rates by simulated 6-hour window and by simulated day. The late-period fraud rate climbs sharply as legitimate traffic drops after day 17.}}{3}{figure.3}\protected@file@percent }
+\newlabel{fig:activity}{{3}{3}{Observed fraud rates by simulated 6-hour window and by simulated day. The late-period fraud rate climbs sharply as legitimate traffic drops after day 17}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Point-in-time risk signals}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Class imbalance and classifiers}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Threshold and cost}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Model and threshold selection}{4}{subsection.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces HistGradientBoosting validation threshold trade-off. At cutoff 0.957, analysts review 2.65k validation payments at a minimum business cost of 69.02k units within $\text  {FPR}\le 1.0\%$.}}{4}{figure.4}\protected@file@percent }
+\newlabel{fig:thresholds}{{4}{4}{HistGradientBoosting validation threshold trade-off. At cutoff 0.957, analysts review 2.65k validation payments at a minimum business cost of 69.02k units within $\text {FPR}\le 1.0\%$}{figure.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Held-out test results (hours 595--743; 123,580 payments, 1,654 frauds) at validation-selected cutoffs. PR-AUC (AP) summarizes precision across recall levels; F1 and Cost are measured at the selected cutoff.}}{4}{table.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Test costs and break-even point}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Feature importance takeaways}{4}{subsection.4.3}\protected@file@percent }
+\bibcite{roy}{{1}{}{{}}{{}}}
+\bibcite{paysim}{{2}{}{{}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Deployment and monitoring}{5}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Historical replay performance}{5}{subsection.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Rolling 24-hour monitoring dashboard (steps 595--743). \textbf  {a)} 24-hour payment volume vs.\ the 25\% training-mean alert floor (log scale). \textbf  {b)} Maximum PSI across amount, type, and new-device status vs.\ the 0.20 limit. \textbf  {c)} Rolling review precision and recall (\%).}}{5}{figure.5}\protected@file@percent }
+\newlabel{fig:monitoring}{{5}{5}{Rolling 24-hour monitoring dashboard (steps 595--743). \textbf {a)} 24-hour payment volume vs.\ the 25\% training-mean alert floor (log scale). \textbf {b)} Maximum PSI across amount, type, and new-device status vs.\ the 0.20 limit. \textbf {c)} Rolling review precision and recall (\%)}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Drift and volume}{5}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Retraining criteria}{5}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Recommended policy}{5}{subsection.5.4}\protected@file@percent }
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
+\gdef \@abspage@last{5}

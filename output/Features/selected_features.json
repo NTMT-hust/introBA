@@ -1,0 +1,17 @@
+[
+  "amount_log1p",
+  "first_six",
+  "type_TRANSFER",
+  "received_24h_log1p",
+  "failed_attempts",
+  "hour_sin",
+  "type_PAYMENT",
+  "hour_cos",
+  "no_receipts",
+  "whole_units",
+  "type_CASH_OUT",
+  "origin_amount_24h_log1p",
+  "time_since_last_tx_steps",
+  "channel_web",
+  "origin_tx_24h"
+]

@@ -1,0 +1,13 @@
+check,count
+missing_cells,0
+duplicate_fingerprints,0
+type_normalized,0
+type_invalid,0
+channel_normalized,0
+channel_invalid,0
+negative_amounts,0
+nonpositive_steps,0
+invalid_flags_or_balances,0
+malformed_ids,0
+amounts_above_p999,6363
+balance_mismatches,4020146
