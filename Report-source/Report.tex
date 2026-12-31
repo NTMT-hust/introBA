@@ -29,7 +29,7 @@
 
 \usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
 \hypersetup{pdftitle={\ReportTitle},pdfsubject={\ReportSubtitle},pdfauthor={\GroupName}}
-\graphicspath{{../output/}}
+\graphicspath{{figures/}}
 \setlength{\columnsep}{7.3mm}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{0pt}
@@ -52,7 +52,7 @@
 \renewcommand{\headrulewidth}{.25pt}
 \newcommand{\widefigure}[3]{\end{multicols}\par\vspace{2pt}
 \noindent\begin{minipage}{\textwidth}\centering
-\includegraphics[width=.90\textwidth,height=64mm,keepaspectratio]{#1}\par\vspace{3pt}
+\includegraphics[width=166mm,height=64mm,keepaspectratio]{#1}\par\vspace{3pt}
 \begin{minipage}{.94\textwidth}\captionof{figure}{#2}\label{#3}\end{minipage}
 \end{minipage}\par\vspace{3pt}\begin{multicols}{2}\noindent\ignorespaces}
 \newcommand{\spread}{\end{multicols}\clearpage\begin{multicols}{2}}
@@ -89,7 +89,7 @@ Fraud makes up only 0.129\% of the full dataset and 1.338\% of the late-period t
 In hour 595, a web customer transfers \sample{3,040,222.68} to a recipient who has not received any payments in the past 24 hours. The model assigns a risk score of 0.965---above our review threshold of 0.957---yet the transaction is actually legitimate.
 
 An automated block would have wrongly rejected this customer's transfer. Routing it to a human analyst allows the payment to be verified and released. Figure~\ref{fig:outcomes} illustrates how this review trade-off operates across test traffic.
-\widefigure{Models/outcomes.png}{Test-period routing outcomes (hours 595--743; 123,580 payments) using HistGradientBoosting at cutoff 0.957. Orange marks fraud and blue marks legitimate payments.}{fig:outcomes}
+\widefigure{outcomes.pdf}{Test-period routing outcomes (hours 595--743; 123,580 payments) using HistGradientBoosting at cutoff 0.957. Orange marks fraud and blue marks legitimate payments.}{fig:outcomes}
 \subsection{Review workload}
 Across the 149-hour test period (6.21 days), the review queue averages 311 payments per day. Of the 1,934 alerts, 846 identify fraud, giving a \emph{precision} of $846/1{,}934=43.7\%$.
 
@@ -118,7 +118,7 @@ Cash-in &1,399,284&0&0\\
 Debit &41,432&0&0\\\bottomrule
 \end{tabular*}}
 Fraud occurs exclusively in transfers and cash-outs, with nearly equal case counts in each. Because transfers happen far less often, their fraud rate is roughly four times higher.
-\widefigure{EDA/fraud_by_amount_quantile.png}{Observed fraud rate across transaction-amount deciles. Fraud rate rises sharply in the top decile, but even there most payments are legitimate.}{fig:profile}
+\widefigure{profile.pdf}{Observed fraud rate across transaction-amount deciles. Fraud rate rises sharply in the top decile, but even there most payments are legitimate.}{fig:profile}
 \subsection{Amount and time}
 The median payment is 74,872 units, and the 99th percentile reaches 1.62 million. Even in the highest amount bracket, only 2.07\% of transactions are fraudulent. A simple size cap would delay many legitimate customers.
 
@@ -147,7 +147,7 @@ Validation &476--594&206,180&1,244\\
 Test &595--743&123,580&1,654\\\bottomrule
 \end{tabular*}}
 Because legitimate traffic drops in the final week, the observed fraud rate rises from 0.088\% in training to 0.603\% in validation and 1.338\% in test.
-\widefigure{EDA/fraud_by_time.png}{Observed fraud rates by simulated 6-hour window and by simulated day. The late-period fraud rate climbs sharply as legitimate traffic drops after day 17.}{fig:activity}
+\widefigure{activity.pdf}{Observed fraud rates by simulated 6-hour window and by simulated day. The late-period fraud rate climbs sharply as legitimate traffic drops after day 17.}{fig:activity}
 \subsection{Point-in-time risk signals}
 The PaySim documentation warns that canceled frauds distort recorded account balances \citep{paysim}. We therefore exclude all four balance columns, the existing system flag, and raw account identifiers from model inputs.
 
@@ -176,7 +176,7 @@ Under these weights, one missed fraud costs as much as 20 false alarms. We also 
 For each classifier, we sweep 999 cutoffs (0.001--0.999) on the unsampled validation split and choose the cutoff minimizing business cost within $\text{FPR} \le 1.0\%$ (ties broken by fewer false alarms, then higher cutoff).
 
 We select HistGradientBoosting strictly on validation evidence: it achieves the lowest validation cost (69,020 at cutoff 0.957), highest validation PR-AUC (0.3630), highest precision (24.89\%), and highest recall (53.05\%) at 0.97\% FPR---beating XGBoost (70,235 cost; 0.3577 PR-AUC; 52.25\% recall), Random Forest (74,156; 0.2599), and Logistic Regression (90,024; 0.1975). Held-out test results (Table~3) confirm its top PR-AUC (0.5061) and F1 (0.472).
-\widefigure{Models/thresholds.png}{HistGradientBoosting validation threshold trade-off. At cutoff 0.957, analysts review 2.65k validation payments at a minimum business cost of 69.02k units within $\text{FPR}\le 1.0\%$.}{fig:thresholds}
+\widefigure{thresholds.pdf}{HistGradientBoosting validation threshold trade-off. At cutoff 0.957, analysts review 2.65k validation payments at a minimum business cost of 69.02k units within $\text{FPR}\le 1.0\%$.}{fig:thresholds}
 \end{multicols}
 \par\vspace{-4pt}\noindent\hspace*{.03\linewidth}\begin{minipage}{.94\linewidth}
 \small\captionof{table}{Held-out test results (hours 595--743; 123,580 payments, 1,654 frauds) at validation-selected cutoffs. PR-AUC (AP) summarizes precision across recall levels; F1 and Cost are measured at the selected cutoff.}\vspace{2pt}
@@ -213,7 +213,7 @@ Analysts can score custom or sample payments, hold or release flagged cases ($\t
 Our offline monitoring stage replays the held-out test period across 12 overlapping 24-hour windows (ending every 12 hours from step 618 to step 743), comparing each window against the training-period reference distribution (steps 1--594).
 
 Across the 12 windows, rolling recall stayed consistently between 44.7\% and 55.5\%, while precision rose from 24.5\% to 100\% as legitimate traffic declined in the final hours (Figure~\ref{fig:monitoring}).
-\widefigure{Monitoring/monitoring_dashboard.png}{Rolling 24-hour monitoring dashboard (steps 595--743). \textbf{a)} 24-hour payment volume vs.\ the 25\% training-mean alert floor (log scale). \textbf{b)} Maximum PSI across amount, type, and new-device status vs.\ the 0.20 limit. \textbf{c)} Rolling review precision and recall (\%).}{fig:monitoring}
+\widefigure{monitoring.pdf}{Rolling 24-hour monitoring dashboard (steps 595--743). \textbf{a)} 24-hour payment volume vs.\ the 25\% training-mean alert floor (log scale). \textbf{b)} Maximum PSI across amount, type, and new-device status vs.\ the 0.20 limit. \textbf{c)} Rolling review precision and recall (\%).}{fig:monitoring}
 \subsection{Drift and volume}
 The population stability index (PSI) tracks shifts in payment amount bands, transaction type, and new-device share against training counts. Any window with at least 200 payments and $\text{PSI}\ge 0.20$ triggers a drift investigation.
 
